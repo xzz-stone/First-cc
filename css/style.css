@@ -1,0 +1,384 @@
+/* ========================================
+   番茄钟 - Pomodoro Timer
+   样式表
+   ======================================== */
+
+/* ----- CSS Custom Properties (主题色) ----- */
+:root {
+  /* 工作模式 - 温暖番茄红 */
+  --color-work-bg: #fef5f5;
+  --color-work-card: #ffffff;
+  --color-work-accent: #e74c3c;
+  --color-work-accent-light: #fde8e8;
+  --color-work-ring-bg: #fde8e8;
+  --color-work-text: #2c3e50;
+  --color-work-subtle: #7f8c8d;
+
+  /* 短休模式 - 清新绿 */
+  --color-short-bg: #f0faf5;
+  --color-short-card: #ffffff;
+  --color-short-accent: #27ae60;
+  --color-short-accent-light: #d5f5e3;
+  --color-short-ring-bg: #d5f5e3;
+  --color-short-text: #2c3e50;
+  --color-short-subtle: #7f8c8d;
+
+  /* 长休模式 - 宁静蓝 */
+  --color-long-bg: #f0f4fa;
+  --color-long-card: #ffffff;
+  --color-long-accent: #2980b9;
+  --color-long-accent-light: #d6eaf8;
+  --color-long-ring-bg: #d6eaf8;
+  --color-long-text: #2c3e50;
+  --color-long-subtle: #7f8c8d;
+
+  /* 空闲 */
+  --color-idle-bg: #f8f9fa;
+  --color-idle-card: #ffffff;
+  --color-idle-accent: #95a5a6;
+  --color-idle-accent-light: #eaecee;
+  --color-idle-ring-bg: #eaecee;
+  --color-idle-text: #2c3e50;
+  --color-idle-subtle: #7f8c8d;
+
+  /* 暂停 */
+  --color-paused-bg: #fffdf5;
+  --color-paused-card: #ffffff;
+  --color-paused-accent: #f39c12;
+  --color-paused-accent-light: #fef9e7;
+  --color-paused-ring-bg: #fef9e7;
+  --color-paused-text: #2c3e50;
+  --color-paused-subtle: #7f8c8d;
+
+  /* 当前使用的颜色 (默认空闲) */
+  --bg: var(--color-idle-bg);
+  --card: var(--color-idle-card);
+  --accent: var(--color-idle-accent);
+  --accent-light: var(--color-idle-accent-light);
+  --ring-bg: var(--color-idle-ring-bg);
+  --text: var(--color-idle-text);
+  --subtle: var(--color-idle-subtle);
+
+  /* 尺寸 */
+  --ring-size: 260px;
+  --ring-stroke: 8px;
+  --border-radius: 24px;
+  --shadow: 0 10px 40px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-hover: 0 14px 48px rgba(0, 0, 0, 0.12), 0 4px 12px rgba(0, 0, 0, 0.06);
+
+  /* 字体 */
+  --font-timer: 'SF Mono', 'Cascadia Code', 'Consolas', 'Menlo', monospace;
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Microsoft YaHei', sans-serif;
+}
+
+/* ----- 模式切换 (body class) ----- */
+body.mode-working {
+  --bg: var(--color-work-bg);
+  --card: var(--color-work-card);
+  --accent: var(--color-work-accent);
+  --accent-light: var(--color-work-accent-light);
+  --ring-bg: var(--color-work-ring-bg);
+  --text: var(--color-work-text);
+  --subtle: var(--color-work-subtle);
+}
+body.mode-short-break {
+  --bg: var(--color-short-bg);
+  --card: var(--color-short-card);
+  --accent: var(--color-short-accent);
+  --accent-light: var(--color-short-accent-light);
+  --ring-bg: var(--color-short-ring-bg);
+  --text: var(--color-short-text);
+  --subtle: var(--color-short-subtle);
+}
+body.mode-long-break {
+  --bg: var(--color-long-bg);
+  --card: var(--color-long-card);
+  --accent: var(--color-long-accent);
+  --accent-light: var(--color-long-accent-light);
+  --ring-bg: var(--color-long-ring-bg);
+  --text: var(--color-long-text);
+  --subtle: var(--color-long-subtle);
+}
+body.mode-paused {
+  --bg: var(--color-paused-bg);
+  --card: var(--color-paused-card);
+  --accent: var(--color-paused-accent);
+  --accent-light: var(--color-paused-accent-light);
+  --ring-bg: var(--color-paused-ring-bg);
+  --text: var(--color-paused-text);
+  --subtle: var(--color-paused-subtle);
+}
+
+/* ----- 全局重置 ----- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 0.6s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ----- 应用容器 ----- */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 20px;
+}
+
+/* ----- 标题 ----- */
+.app-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+
+/* ----- 主卡片 ----- */
+.timer-card {
+  background: var(--card);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  padding: 40px 48px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 380px;
+  max-width: 95vw;
+  transition:
+    background 0.6s ease,
+    box-shadow 0.6s ease;
+  user-select: none;
+}
+
+/* ----- 进度环 ----- */
+.progress-ring-container {
+  position: relative;
+  width: var(--ring-size);
+  height: var(--ring-size);
+}
+
+.progress-ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.progress-ring__bg {
+  fill: none;
+  stroke: var(--ring-bg);
+  stroke-width: var(--ring-stroke);
+  transition: stroke 0.6s ease;
+}
+
+.progress-ring__fill {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: var(--ring-stroke);
+  stroke-linecap: round;
+  /* 圆周长 = 2 * PI * 90 ≈ 565.49 */
+  stroke-dasharray: 565.49;
+  stroke-dashoffset: 0;
+  transition:
+    stroke 0.6s ease,
+    stroke-dashoffset 0.3s linear;
+}
+
+/* ----- 时间显示 ----- */
+.timer-display {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.timer-digits {
+  font-family: var(--font-timer);
+  font-size: 3.8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  letter-spacing: 0.04em;
+  transition: color 0.6s ease;
+}
+
+/* ----- 模式标签 ----- */
+.mode-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 20px;
+  border-radius: 20px;
+  background: var(--accent-light);
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition:
+    background 0.6s ease,
+    color 0.6s ease;
+}
+
+/* ----- 控制按钮 ----- */
+.controls {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 14px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
+  outline: none;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  min-width: 130px;
+  justify-content: center;
+}
+.btn--primary:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+.btn--primary:active {
+  filter: brightness(0.95);
+}
+
+.btn--secondary {
+  background: var(--accent-light);
+  color: var(--accent);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+.btn--secondary:hover {
+  filter: brightness(0.95);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.btn__icon {
+  flex-shrink: 0;
+}
+
+/* 按钮隐藏状态 */
+.btn--hidden {
+  display: none !important;
+}
+
+/* ----- 会话进度 ----- */
+.session-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.session-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.session-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ring-bg);
+  transition:
+    background 0.4s ease,
+    transform 0.3s ease;
+}
+.session-dot--filled {
+  background: var(--accent);
+  transform: scale(1.15);
+}
+
+.session-label {
+  font-size: 0.85rem;
+  color: var(--subtle);
+  font-weight: 500;
+}
+
+/* ----- 完成计数 ----- */
+.completed-count {
+  font-size: 0.82rem;
+  color: var(--subtle);
+  font-weight: 500;
+}
+.completed-count strong {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ----- 响应式 ----- */
+@media (max-width: 440px) {
+  .timer-card {
+    padding: 28px 24px 24px;
+    width: 100%;
+  }
+  :root {
+    --ring-size: 220px;
+  }
+  .timer-digits {
+    font-size: 3rem;
+  }
+  .controls {
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+  .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .btn--primary {
+    min-width: 0;
+  }
+}
+
+/* ----- 动画 ----- */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.timer-card--paused .timer-digits {
+  animation: pulse 1.5s ease-in-out infinite;
+}
